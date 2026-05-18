@@ -44,7 +44,7 @@ export default function App() {
     setAgentMessage({ text: 'Loaded "' + exp.name + '"', id: Date.now() });
 
     // Save to MongoDB
-    fetch("http://localhost:3001/api/experiments", {
+    fetch(`${import.meta.env.VITE_SERVER_URL || "http://localhost:3001"}/api/experiments`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(exp),
